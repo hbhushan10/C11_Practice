@@ -5,6 +5,7 @@
  *      Author: abhishek
  */
 #include<iostream>
+#include <typeinfo>
 using namespace std;
 void Sample(void (*lam)()){
 	lam();
@@ -25,8 +26,21 @@ int main()
 
 	lam();  //by function pointer we are calling ananomous function
 
-
 	Sample(lam);
+
+
+	/*bydefault return type of lamnda expression is void but user can
+	 * specify its type adding trailing return type */
+	auto lambda_par = [](double a, int b)->double{
+		return a+b;
+	};
+
+	auto ret = lambda_par(5.7,3);
+	cout<<"return  : "<<ret<<endl;
+	cout<<"decl type of ret: "<<typeid(ret).name()<<endl;
+
+
+
 
 
 
